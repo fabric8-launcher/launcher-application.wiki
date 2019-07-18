@@ -34,7 +34,7 @@ fun apply(resources: Resources, props: Properties, extra: Properties): Resources
 
 When called this method allows the Generator to make changes to the project we're generating and to the OpenShift/K8s Resources list that get passed in. Files can be copied and/or generated. It's also possible to update already pre-existing files (for example to add new dependencies a Maven POM file). When the Generator also needs new Resources to be created in the user's OpenShift project it can add them to the list that gets passed in and in the end that will be sent to OpenShift.
 
-See [Implementation Details](Creator%58-Implementation-details) for more details on using this API.
+See [Implementation Details](Creator%3A-Implementation-details) for more details on using this API.
 
 ### Adding support for a new Language
 
