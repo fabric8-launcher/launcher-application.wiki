@@ -38,7 +38,7 @@ And again on the other hand, a Generator named "mysql" might create the necessar
 
 ## How can I contribute?
 
- - [Create a new Capability](Creator%58-Create-a-Capability)
- - [Add support for a new Language](Creator%58-Create-a-Generator/_edit#adding-support-for-a-new-language)
- - [Add support for a new Runtime](Creator%58-Create-a-Generator#adding-support-for-a-new-runtime)
- - [Create a new all-purpose Generator](Creator%58-Create-a-Generator)
+ - [Create a new Capability](Creator%3A-Create-a-Capability)
+ - [Add support for a new Language](Creator%3A-Create-a-Generator/#adding-support-for-a-new-language)
+ - [Add support for a new Runtime](Creator%3A-Create-a-Generator#adding-support-for-a-new-runtime)
+ - [Create a new all-purpose Generator](Creator%3A-Create-a-Generator)
