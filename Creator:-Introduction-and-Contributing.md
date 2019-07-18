@@ -10,7 +10,12 @@ In this paradigm Capabilities are fully functioning examples of a complete verti
 
 ## How does it work?
 
-The implementation of this paradigm uses _Capabilities_ and _Generators_, more fully explained below:
+The implementation of this paradigm uses _Capabilities_ and _Generators_, more fully explained below.
+
+_Capabilities_ are classes that bundle one or more _Generators_ to add a set of features to a generated project that together implement a useful and fleshed-out use-case.
+
+Generators on the other hand are classes and accompanying resources that make changes to a user's project. Each Generator generally only makes a very specific and limited set of changes, using the UNIX philosophy of "Do one thing and do it well".
+
 
 | Capabilities | Generators |
 | --- | --- |
@@ -24,10 +29,6 @@ The implementation of this paradigm uses _Capabilities_ and _Generators_, more f
 | Get their input from the user | Get their input from Capabilities or other Generators |
 
 
-_Capabilities_ are classes that bundle one or more _Generators_ to add a set of features to a generated project that together implement a useful and fleshed-out use-case.
-
-Generators on the other hand are classes that make changes to a user's project. Each Generator generally only makes a very specific and limited set of changes, using the UNIX philosophy of "Do one thing and do it well".
-
 More specifically, a "Database" _Capability_ might call on a _Generator_ that would create a mySQL database service, while using another to create the _Secret_ that will store the database's connection information. Yet another
 _Generator_ would create the Java code based on the Vert.x framework and copy that to the user's project. The
 choice of database (mySQL, PostgreSQL, etc) and code language and framework (Node.js, Vert.x, Spring Boot, etc)
@@ -39,6 +40,6 @@ And again on the other hand, a Generator named "mysql" might create the necessar
 ## How can I contribute?
 
  - [Create a new Capability](Creator%3A-Create-a-Capability)
+ - [Create a new all-purpose Generator](Creator%3A-Create-a-Generator)
  - [Add support for a new Language](Creator%3A-Create-a-Generator/#adding-support-for-a-new-language)
  - [Add support for a new Runtime](Creator%3A-Create-a-Generator#adding-support-for-a-new-runtime)
- - [Create a new all-purpose Generator](Creator%3A-Create-a-Generator)
