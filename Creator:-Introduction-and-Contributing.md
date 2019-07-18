@@ -12,7 +12,19 @@ In this paradigm Capabilities are fully functioning examples of a complete verti
 
 The implementation of this paradigm uses _Capabilities_ and _Generators_, more fully explained below:
 
-_Capabilities_ are classes that bundle one or more _Generators_ to add a set of features to a generated project that together implement a useful and fleshed-out use-case. _Generators_ **do**, while _Capabilities_ **manage**.
+| Capabilities | Generators |
+| --- | --- |
+| _manage_ | _do_ |
+| Manage the creation of fully working code | Create highly specific pieces of code or configuration |
+| Are completley independent of each other | Are generally very dependent on the work done by other Generators |
+| Don't make changes to the project | Make changes to the project |
+| Don't have resources, never copy any files | Can have resources, can copy, create and change files |
+| Can have complex heuristics | Are generally very simple |
+| Are visible to the user | Never show up in the UI |
+| Get their input from the user | Get their input from Capabilities or other Generators |
+
+
+_Capabilities_ are classes that bundle one or more _Generators_ to add a set of features to a generated project that together implement a useful and fleshed-out use-case.
 
 Generators on the other hand are classes that make changes to a user's project. Each Generator generally only makes a very specific and limited set of changes, using the UNIX philosophy of "Do one thing and do it well".
 
@@ -26,5 +38,7 @@ And again on the other hand, a Generator named "mysql" might create the necessar
 
 ## How can I contribute?
 
- - [Creating a new Capability](Creator%58-Create-a-Capability)
- - [Creating a new Generator](Creator%58-Create-a-Generator)
+ - [Create a new Capability](Creator%58-Create-a-Capability)
+ - [Add support for a new Language](Creator%58-Create-a-Generator/_edit#adding-support-for-a-new-language)
+ - [Add support for a new Runtime](Creator%58-Create-a-Generator#adding-support-for-a-new-runtime)
+ - [Create a new all-purpose Generator](Creator%58-Create-a-Generator)
