@@ -35,4 +35,4 @@ pass on to each of them and calls their `apply()` function one by one. The end r
 project will have all the necessary files and a Resource list with all the necessary builds, deployments, services,
 routes, config maps and secrets the user's project needs to run on OpenShift.
 
-See [Implementation Details](Creator---Implementation-details) for more details on using this API.
+See [Implementation Details](Creator:-Implementation-details) for more details on using this API.
