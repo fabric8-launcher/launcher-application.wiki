@@ -102,4 +102,4 @@ enum class GeneratorInfo(val klazz: GeneratorConstructor) {
 
 That's it! That's all there is to creating a simple Generator.
 
-Let's continue to [HOWTO Create a Runtime Generator](Creator:_HOWTO_Create_a_Runtime_Generator)
+Let's continue to [HOWTO Create a Runtime Generator](Creator%3A-HOWTO-Create-a-Runtime-Generator)
