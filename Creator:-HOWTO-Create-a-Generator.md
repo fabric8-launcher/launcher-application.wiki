@@ -15,55 +15,58 @@ generator-example/
          main/
             java/
                example/
-                  HttpApplication.java
+                  GreetingEndpoint.java
+                  Greeting.java
 ```
-<details><summary>Show HttpApplication.java</summary>
+<details><summary>Show code</summary>
 <p>
 
+**GreetingEndpoint.java**
 ```java
 package example;
 
-import java.util.Objects;
+import javax.enterprise.context.ApplicationScoped;
+import javax.ws.rs.GET;
+import javax.ws.rs.Path;
+import javax.ws.rs.Produces;
+import javax.ws.rs.QueryParam;
 
-import io.openshift.booster.RouterConsumer;
-import io.vertx.core.json.JsonObject;
-import io.vertx.rxjava.core.Vertx;
-import io.vertx.rxjava.ext.web.Router;
-import io.vertx.rxjava.ext.web.RoutingContext;
-import rx.Completable;
+@Path("/")
+@ApplicationScoped
+public class GreetingEndpoint {
 
-import static io.vertx.core.http.HttpHeaders.CONTENT_TYPE;
+    private static final String template = "Hello, %s!";
 
-public class HttpApplication extends RouterConsumer {
-
-  public HttpApplication(Vertx vertx) {
-    super(vertx);
-  }
-
-  protected static final String TEMPLATE = "Hello, %s!";
-
-  @Override
-  public void accept(Router router) {
-    router.get("/api/greeting").handler(this::greeting);
-  }
-
-  @Override
-  public Completable start() {
-    return Completable.complete();
-  }
-
-  private void greeting(RoutingContext rc) {
-    String name = Objects.toString(rc.request().getParam("name"), "World");
-
-    JsonObject response = new JsonObject()
-      .put("content", String.format(TEMPLATE, name));
-
-    rc.response()
-      .putHeader(CONTENT_TYPE.toString(), "application/json; charset=utf-8")
-      .end(response.encodePrettily());
-  }
+    @GET
+    @Path("/greeting")
+    @Produces("application/json")
+    public Greeting greeting(@QueryParam("name") String name) {
+        String suffix = name != null ? name : "World";
+        return new Greeting(String.format(template, suffix));
+    }
 }
 ```
+
+**Greeting.java**
+```java
+package io.openshift.booster.http;
+
+public class Greeting {
+    private final String content;
+
+    public Greeting() {
+        this.content = null;
+    }
+    public Greeting(String content) {
+        this.content = content;
+    }
+
+    public String getContent() {
+        return content;
+    }
+}
+```
+
 </p>
 </details>
 If you think that this doesn't seem to be enough to actually build an application you would be right. We will get to that next.
