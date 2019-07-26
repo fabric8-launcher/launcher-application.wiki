@@ -1,0 +1,150 @@
+Generators create the code for Cloud projects. That's very generic, and indeed Generators can create/contain any code you want, but the neat trick is that Generators can depend on other Generators, delegating part of often used setup tasks to them so we don't need to repeat ourselves.
+
+So Runtime Generators are just like normal Generators which you can read up on in this basic [HOWTO Create a Generator](Creator%3A-HOWTO-Create-a-Generator). But this page is about _Runtime Generators_. What makes them different is that they are meant to serve as a basis for other Generators. Specifically they are meant to set up the base code, configuration and build files that make it possible to build and run code on a specific framework/platform.
+
+So let's go through the steps of what it takes to create a Runtime Generator:
+
+1. **Choose a name** - First we need to choose a name for our new Runtime Generator. Let's go with `runtime-example`.
+2. **Create a folder** - All the Runtime Generator's files need to live in a folder with the name of the Generator
+```
+$ mkdir creator/src/main/resources/META-INF/catalog/generators/runtime-example
+```
+3. **Files** - Put all the files that are required to build and run the code for your framework/platform in a subfolder called `files`. Here we'll show you what a basic setup for the Vert.x platform on the Java platform would look like:
+```
+generator-example/
+   files/
+      pom.xml
+      README.md
+      src/
+         main/
+            java/
+               example/
+                  RestApplication.java
+            webapp/
+               WEB-INF/
+                  beans.xml
+```
+<details><summary>Show code</summary>
+<p>
+
+**RestApplication.java**
+```java
+package example;
+
+import javax.ws.rs.ApplicationPath;
+import javax.ws.rs.core.Application;
+
+@ApplicationPath("/api")
+public class RestApplication extends Application {
+}
+```
+
+**pom.xml**
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>org.example</groupId>
+  <artifactId>example-app</artifactId>
+  <version>1.0.0</version>
+  <packaging>war</packaging>
+  <name>example</name>
+  <description>Example application</description>
+  <properties>
+    <version.thorntail>2.4.0.Final</version.thorntail>
+    <maven-war-plugin.version>3.2.2</maven-war-plugin.version>
+  </properties>
+  <dependencyManagement>
+    <dependencies>
+      <dependency>
+        <groupId>io.thorntail</groupId>
+        <artifactId>bom</artifactId>
+        <version>${version.thorntail}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+  <dependencies>
+    <dependency>
+      <groupId>io.thorntail</groupId>
+      <artifactId>cdi</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>io.thorntail</groupId>
+      <artifactId>microprofile-health</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>io.thorntail</groupId>
+      <artifactId>jaxrs-jsonp</artifactId>
+    </dependency>
+  </dependencies>
+  <build>
+    <resources>
+      <resource>
+        <directory>src/main/resources</directory>
+        <filtering>true</filtering>
+      </resource>
+    </resources>
+    <plugins>
+      <plugin>
+        <groupId>io.thorntail</groupId>
+        <artifactId>thorntail-maven-plugin</artifactId>
+        <version>${version.thorntail}</version>
+        <executions>
+          <execution>
+            <goals>
+              <goal>package</goal>
+            </goals>
+          </execution>
+        </executions>
+        <configuration>
+          <arguments>
+            <argument>-S</argument>
+            <argument>local</argument>
+          </arguments>
+        </configuration>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-war-plugin</artifactId>
+        <version>${maven-war-plugin.version}</version>
+        <configuration>
+          <failOnMissingWebXml>false</failOnMissingWebXml>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>
+```
+
+**beans.xml**
+```xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<beans xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+       bean-discovery-mode="annotated" version="1.1"
+       xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/beans_1_1.xsd"/>
+```
+
+</p>
+</details>
+
+> ⚠️ Of course there's already a Runtime Generator for Vert.x, it's called `runtime-vertx`, but this is a tutorial after all, we need to show something.
+
+4. **Create metadata** - Our Generator also needs an `info.json` in the root of our folder that contains some important metadata. For our simple example the following would be enough:
+```json
+{
+  "type": "generator",
+  "config": {
+    "base": "language-java",
+    "props": {
+      "jarName": "${maven.artifactId}-${maven.version}-thorntail.jar"
+    }
+  }
+}
+```
+The are several interestings things going on here. First we see that this Generator depends on another, that will get applied first. In this case `language-java` is a Generator that sets up a project's Resource Descriptors to be able to run on Kubernetes/OpenShift. We'll talk more about Language Generators later on.
+
+5. **Register the Generator** - Finally we need to register our Generator in the [GeneratorInfo list](/fabric8-launcher/launcher-application/blob/master/creator/src/main/kotlin/io/fabric8/launcher/creator/catalog/generators/list.kt) just as explained in the basic [HOWTO Create a Generator](Creator%3A-HOWTO-Create-a-Generator).
+
+And that's it! As you can see there isn't much to it, creating a Runtime Generator really is just like create any other Generator. The difference is more in the kind of files that people can expect are available. The important assumption with a Runtime Generator is that it should be reusable by other Generators.
