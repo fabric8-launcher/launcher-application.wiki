@@ -1,5 +1,3 @@
-# HOWTO Create a Generator
-
 Generators create the code for Cloud projects. In their simplest form they just have a set of template files that get copied to a project under construction. They can also make changes to already existing files. Among the more advanced features is the creation of Resource Descriptors for deployment on Kubernetes/OpenShift.
 
 So let's go through the steps of what it takes to create a Generator:
