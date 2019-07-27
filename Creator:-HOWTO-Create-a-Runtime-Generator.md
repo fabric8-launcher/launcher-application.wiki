@@ -1,10 +1,10 @@
 Generators create the code for Cloud projects. That's very generic, and indeed Generators can create/contain any code you want, but the neat trick is that Generators can depend on other Generators, delegating part of often used setup tasks to them so we don't need to repeat ourselves.
 
-So Runtime Generators are just like normal Generators which you can read up on in this basic [HOWTO Create a Generator](Creator%3A-HOWTO-Create-a-Generator). But this page is about _Runtime Generators_. What makes them different is that they are meant to serve as a basis for other Generators. Specifically they are meant to set up the base code, configuration and build files that make it possible to build and run code on a specific framework/platform.
+So Runtime Generators are just like normal Generators, which you can read up on in this basic [HOWTO Create a Generator](Creator%3A-HOWTO-Create-a-Generator). But this page is about _Runtime Generators_. What makes them different is that they are meant to serve as a basis for other Generators. Specifically they are meant to set up the base code, configuration and build files that make it possible to build and run code on a specific framework/platform.
 
 So let's go through the steps of what it takes to create a Runtime Generator:
 
-1. **Choose a name** - First we need to choose a name for our new Runtime Generator. Let's go with `runtime-example`.
+1. **Choose a name** - First we need to choose a name for our new Runtime Generator. Runtime Generators generally start with the text `runtime-`, so let's go with `runtime-example`.
 2. **Create a folder** - All the Runtime Generator's files need to live in a folder with the name of the Generator
 ```
 $ mkdir creator/src/main/resources/META-INF/catalog/generators/runtime-example
@@ -143,8 +143,8 @@ public class RestApplication extends Application {
   }
 }
 ```
-The are several interestings things going on here. First we see that this Generator depends on another, that will get applied first. In this case `language-java` is a Generator that sets up a project's Resource Descriptors to be able to run on Kubernetes/OpenShift. We'll talk more about Language Generators later on.
+There are several interestings things going on here. First we see that this Generator depends on another, that will get applied first. In this case `language-java` is a Generator that sets up a project's Resource Descriptors to be able to run on Kubernetes/OpenShift. We'll talk more about Language Generators later on.
 
 5. **Register the Generator** - Finally we need to register our Generator in the [GeneratorInfo list](/fabric8-launcher/launcher-application/blob/master/creator/src/main/kotlin/io/fabric8/launcher/creator/catalog/generators/list.kt) just as explained in the basic [HOWTO Create a Generator](Creator%3A-HOWTO-Create-a-Generator).
 
-And that's it! As you can see there isn't much to it, creating a Runtime Generator really is just like create any other Generator. The difference is more in the kind of files that people can expect are available. The important assumption with a Runtime Generator is that it should be reusable by other Generators.
+And that's it! As you can see there isn't much to it, creating a Runtime Generator really is just like creating any other Generator. The difference is more in the kind of files that people can expect are available. The important assumption with a Runtime Generator is that it should be reusable by other Generators.
