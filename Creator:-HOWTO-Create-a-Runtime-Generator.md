@@ -148,3 +148,5 @@ There are several interestings things going on here. First we see that this Gene
 5. **Register the Generator** - Finally we need to register our Generator in the [GeneratorInfo list](/fabric8-launcher/launcher-application/blob/master/creator/src/main/kotlin/io/fabric8/launcher/creator/catalog/generators/list.kt) just as explained in the basic [HOWTO Create a Generator](Creator%3A-HOWTO-Create-a-Generator).
 
 And that's it! As you can see there isn't much to it, creating a Runtime Generator really is just like creating any other Generator. The difference is more in the kind of files that people can expect are available. The important assumption with a Runtime Generator is that it should be reusable by other Generators.
+
+Let's continue to [HOWTO Create a Language Generator](Creator%3A-HOWTO-Create-a-Language-Generator)
