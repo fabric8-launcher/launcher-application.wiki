@@ -11,5 +11,5 @@ In this paradigm Capabilities are fully functioning examples of a complete verti
 ## How can I contribute?
 
  - [HOWTO Create a new Generator](Creator%3A-HOWTO-Create-a-Generator)
- - [HOWTO add support for a new Runtime](Creator%3A-HOWTO-Create-a-Runtime-Generator)
- - [HOWTO add support for a new Language](Creator%3A-HOWTO-Create-a-Language-Generator)
+ - [HOWTO Add support for a new Runtime](Creator%3A-HOWTO-Create-a-Runtime-Generator)
+ - [HOWTO Add support for a new Language](Creator%3A-HOWTO-Create-a-Language-Generator)
