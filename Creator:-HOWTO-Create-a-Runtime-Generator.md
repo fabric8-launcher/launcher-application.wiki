@@ -126,6 +126,13 @@ public class RestApplication extends Application {
        xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/beans_1_1.xsd"/>
 ```
 
+**README.md**
+```
+You will have to figure this out yourself.
+Your README should probably say something about the runtime
+and give instructions on how to build and run stuff.
+```
+
 </p>
 </details>
 
