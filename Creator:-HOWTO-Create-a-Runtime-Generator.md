@@ -149,4 +149,4 @@ There are several interestings things going on here. First we see that this Gene
 
 And that's it! As you can see there isn't much to it, creating a Runtime Generator really is just like creating any other Generator. The difference is more in the kind of files that people can expect are available. The important assumption with a Runtime Generator is that it should be reusable by other Generators.
 
-Let's continue to [HOWTO Create a Language Generator](Creator%3A-HOWTO-Create-a-Language-Generator)
+In our example we created a Runtime Generator for an already existing _Language Generator_, if that's all you need you are done! But what if you wanted to add support for a new language? Well to find out let's continue to [HOWTO Create a Language Generator](Creator%3A-HOWTO-Create-a-Language-Generator).
