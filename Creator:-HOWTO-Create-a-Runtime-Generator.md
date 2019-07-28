@@ -143,7 +143,7 @@ public class RestApplication extends Application {
   }
 }
 ```
-There are several interestings things going on here. First we see that this Generator depends on another, that will get applied first. In this case `language-java` is a Generator that sets up a project's Resource Descriptors to be able to run on Kubernetes/OpenShift. We'll talk more about Language Generators later on.
+There are several interestings things going on here. First we see that this Generator depends on another, that will get applied first. In this case `language-java` is a Generator that sets up a project's Resource Descriptors to be able to run on Kubernetes/OpenShift. We'll talk more about Language Generators later on. And secondly we see a `props` section that can be used to pass properties/settings to other Generators. The `props` section and other `config` elements will also be explained in more detail later on.
 
 5. **Register the Generator** - Finally we need to register our Generator in the [GeneratorInfo list](/fabric8-launcher/launcher-application/blob/master/creator/src/main/kotlin/io/fabric8/launcher/creator/catalog/generators/list.kt) just as explained in the basic [HOWTO Create a Generator](Creator%3A-HOWTO-Create-a-Generator).
 
