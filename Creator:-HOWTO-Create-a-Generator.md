@@ -80,7 +80,7 @@ If you think that this doesn't seem to be enough to actually build an applicatio
   }
 }
 ```
-The interesting part here is the `"base": "runtime-vertx"` which tells the Creator that before applying this Generator it should actually first apply the Runtime Generator named `runtime-vertx`. If you were wondering before why there seemed so little code in our example, it's because we can delegate certain tasks to other Generators. In this case `runtime-vertx` is a Generator that sets up a project to use the Vert.x framework. We'll talk more about Runtime Generators later on.
+The interesting part here is the `"base": "runtime-vertx"`<sup>[1](#configsection)</sup> which tells the Creator that before applying this Generator it should actually first apply the Runtime Generator named `runtime-vertx`. If you were wondering before why there seemed so little code in our example, it's because we can delegate certain tasks to other Generators. In this case `runtime-vertx` is a Generator that sets up a project to use the Vert.x framework. We'll talk more about Runtime Generators later on.
 
 5. **Register the Generator** - Finally we need to register our Generator in the [GeneratorInfo list](/fabric8-launcher/launcher-application/blob/master/creator/src/main/kotlin/io/fabric8/launcher/creator/catalog/generators/list.kt). Just add a item to the end of the list with the _exact same name_ we gave our Generator in the first step. It would look something like this:
 ```kotlin
@@ -104,3 +104,7 @@ enum class GeneratorInfo(val klazz: GeneratorConstructor) {
 That's it! That's all there is to creating a simple Generator.
 
 Let's continue to [HOWTO Create a Runtime Generator](Creator%3A-HOWTO-Create-a-Runtime-Generator)
+
+### Further Reading
+
+* <a name="configsection">[1]</a>: [The Config Section](Creator%3A-The-%60config%60-section) - If you want to know all about the metadata mentioned in point **4**
