@@ -1,5 +1,3 @@
-# Contributing to the Launcher Creator
-
 ## What is the goal of the Creator?
 
 To have a product that can assist developers to create and maintain Cloud-based application projects for running one or more services on Kubernetes and/or OpenShift.
