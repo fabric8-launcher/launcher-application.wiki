@@ -110,14 +110,11 @@ done
 </p>
 </details>
 
-4. **Create metadata** - Our Generator also needs an `info.json` in the root of our folder that contains some important metadata. For our example we will use the following:
-```json
-{
-  "type": "generator",
-  "config": {
-    "image": "registry.access.redhat.com/redhat-openjdk-18/openjdk18-openshift"
-  }
-}
+4. **Create metadata** - Our Generator also needs an `info.yaml` in the root of our folder that contains some important metadata. For our example we will use the following:
+```yaml
+type: generator
+config:
+  image: "registry.access.redhat.com/redhat-openjdk-18/openjdk18-openshift"
 ```
 For Language Generators the most important information is the _builder image_ specified by the `image` property. It's the name of a special Docker image, a so-called S2I builder image, that was created specifically to compile and run the code for your language / platform. In this case we chose a RedHat provided S2I builder image for the Java platform.
 
