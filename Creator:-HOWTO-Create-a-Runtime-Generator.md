@@ -138,17 +138,13 @@ and give instructions on how to build and run stuff.
 
 > ⚠️ Of course there's already a Runtime Generator for Vert.x, it's called `runtime-vertx`, but this is a tutorial after all, we need to show something.
 
-4. **Create metadata** - Our Generator also needs an `info.json` in the root of our folder that contains some important metadata. For our simple example the following would be enough:
-```json
-{
-  "type": "generator",
-  "config": {
-    "base": "language-java",
-    "props": {
-      "jarName": "${maven.artifactId}-${maven.version}-thorntail.jar"
-    }
-  }
-}
+4. **Create metadata** - Our Generator also needs an `info.yaml` in the root of our folder that contains some important metadata. For our simple example the following would be enough:
+```yaml
+type: generator
+config:
+  base: language-java
+  props:
+    jarName: "${maven.artifactId}-${maven.version}-thorntail.jar"
 ```
 There are several interestings things going on here. First we see that this Generator depends on another, that will get applied first. In this case `language-java` is a Generator that sets up a project's Resource Descriptors to be able to run on Kubernetes/OpenShift. We'll talk more about Language Generators later on. And secondly we see a `props` section that can be used to pass properties/settings to other Generators. The `props` section and other `config` elements will also be explained in more detail later on <sup>[1](#configsection)</sup>.
 
