@@ -24,11 +24,11 @@ So more specifically a Generator named "mysql" might create the necessary OpenSh
 
 The following diagram shows how a generator would receive input from its caller (either a Capability or another Generator) and how its output would be new files copied to (or existing files being changed in) the target project:
 
-![A diagram of a Generator](../images/generator.png)
+![A diagram of a Generator](images/generator.png)
 
 In the basic [HOWTO Create a Generator](Creator%3A-HOWTO-Create-a-Generator) you can read how Generators can delegate part of their work to other Generators, which would change the diagram to look somewhat like this:
 
-![A diagram of a Generator applying another Generator](../images/gen_applying_gen.png)
+![A diagram of a Generator applying another Generator](images/gen_applying_gen.png)
 
 ## Capabilities
 
@@ -40,7 +40,7 @@ you want it to be.
 
 Combining all that with the diagrams seen above we get:
 
-![A diagram of a Capability using Generators](../images/cap_and_gens.png)
+![A diagram of a Capability using Generators](images/cap_and_gens.png)
 
 These diagrams might all be a bit abstract, so let's take a look what would happen if you would run the following command:
 
@@ -54,7 +54,7 @@ You could of course also use the Launcher Web UI to do the same thing, the resul
 
 So the following diagram shows the flow from the Database Capability through all the Generators that get called. Each indent to the right shows a caller-callee dependency:
 
-![A diagram showing a Capability and Generators being applied](../images/cap_gen_flow.png)
+![A diagram showing a Capability and Generators being applied](images/cap_gen_flow.png)
 
 If we number from top to bottom the flow would be:
 
