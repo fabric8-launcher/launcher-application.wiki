@@ -71,14 +71,11 @@ public class Greeting {
 </details>
 If you think that this doesn't seem to be enough to actually build an application you would be right. We will get to that next.
 
-4. **Create metadata** - Our Generator also needs an `info.json` in the root of our folder that contains some important metadata. For our simple example the following would be enough:
-```json
-{
-  "type": "generator",
-  "config": {
-    "base": "runtime-vertx",
-  }
-}
+4. **Create metadata** - Our Generator also needs an `info.yaml` in the root of our folder that contains some important metadata. For our simple example the following would be enough:
+```yaml
+type: generator
+config:
+  base: "runtime-vertx
 ```
 The interesting part here is the `"base": "runtime-vertx"`<sup>[1](#configsection)</sup> which tells the Creator that before applying this Generator it should actually first apply the Runtime Generator named `runtime-vertx`. If you were wondering before why there seemed so little code in our example, it's because we can delegate certain tasks to other Generators. In this case `runtime-vertx` is a Generator that sets up a project to use the Vert.x framework. We'll talk more about Runtime Generators later on.
 
