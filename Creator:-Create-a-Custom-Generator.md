@@ -11,13 +11,11 @@ These are the requirements for making a Generator:
  - Generators need resources that are stored subfolders of the [catalog/generators](/fabric8-launcher/launcher-application/blob/master/creator/src/main/resources/META-INF/catalog/generators) folder in the [resources/META-INF](/fabric8-launcher/launcher-application/blob/master/creator/src/main/resources/META-INF) folder of the [Creator module](/fabric8-launcher/launcher-application/blob/master/creator/)
  - The folder name should be lower case and only contain letters, digits and hyphens (eg. "super-duper")
  - Any files that have to be copied should be contained in a sub folder called `files`
- - A file named `info.json` must exist with the following contents:
-```json
-{
-  "type": "generator",
-  "name": "Short description",
-  "description": "Some longer description for the Generator"
-}
+ - A file named `info.yaml` must exist with the following contents:
+```yaml
+type: "generator
+name: "Short description
+description: "Some longer description for the Generator
 ```
  - _Generators_ also need a class that must be created in the `io.fabric8.launcher.creator.catalog.generators` package
  - The class must have the same name as the folder but now Camel Cased (and without hyphens, eg. "SuperDuper")
