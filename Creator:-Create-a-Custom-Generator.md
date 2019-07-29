@@ -23,6 +23,24 @@ These are the requirements for making a Generator:
  - The class must have the same name as the folder but now Camel Cased (and without hyphens, eg. "SuperDuper")
  - The class must implement [Generator](/fabric8-launcher/launcher-application/blob/master/creator/src/main/kotlin/io/fabric8/launcher/creator/core/catalog/Generator.kt#L8).
  - It's recommended the class extends [BaseGenerator](/fabric8-launcher/launcher-application/blob/master/creator/src/main/kotlin/io/fabric8/launcher/creator/core/catalog/Generator.kt#L47).
+ - Finally we need to register our Generator in the [GeneratorInfo list](/fabric8-launcher/launcher-application/blob/master/creator/src/main/kotlin/io/fabric8/launcher/creator/catalog/generators/list.kt). Just add a item to the end of the list with the _exact same name_ we gave our Generator resource folder (eg. `super-duper`) and pass the constructor of our class to it. It would look something like this:
+```kotlin
+enum class GeneratorInfo(val klazz: GeneratorConstructor) {
+    `database-crud-dotnet`,
+    `database-crud-nodejs`,
+    `database-crud-quarkus`,
+      .
+      .
+      .
+    `rest-dotnet`,
+    `rest-nodejs`,
+    `rest-quarkus`,
+    `rest-springboot`,
+    `rest-thorntail`,
+    `rest-vertx`,
+    `rest-wildfly`,
+    `super-duper(::SuperDuper)`;
+```
 
 ### The Generator class
 
