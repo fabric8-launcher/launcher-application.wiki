@@ -1,14 +1,11 @@
 If you are here it's assumed that you've at least read [HOWTO Create a Generator](Creator%3A-HOWTO-Create-a-Generator). If not it's best you do so first otherwise what we have to tell you won't make a lot of sense.
 
-When reading through the HOWTos we can see it seems pretty easy to make things work. You create a directory, some `files` that get copied and an `info.json` file that might look like this:
+When reading through the HOWTos we can see it seems pretty easy to make things work. You create a directory, some `files` that get copied and an `info.yaml` file that might look like this:
 
-```json
-{
-  "type": "generator",
-  "config": {
-    "base": "runtime-vertx",
-  }
-}
+```yaml
+type: generator
+config:
+  base: runtime-vertx
 ```
 
 While others might have more or different properties. So, what's that about? What can a Generator actually do?
@@ -68,12 +65,19 @@ All the actions mentioned above can also be executed independently and can often
 An action in its simplest form looks like this:
 
 ```yaml
-{
-  "action": "NAME"
-}
+actions:
+- action: "NAME"
 ```
 
 Any other properties that are found in the same object will be passed on the the action while it executes.
+
+```yaml
+actions:
+- action: "NAME"
+  any: dummy
+  other: dummy
+  props: dummy
+```
 
 So what actions are available?
 
