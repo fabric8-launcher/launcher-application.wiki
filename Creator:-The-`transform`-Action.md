@@ -10,12 +10,12 @@ So transformers take some text as input, transform it somehow and generate that 
 | **insertBefore** | Inserts text before the first line where a pattern was found | **pattern** - The pattern to look for<br>**text** / **lines** / **fromFile** - See below |
 | **insertAtStart** | Inserts text at the start of the text | **text** / **lines** / **fromFile** - See below |
 | **insertAtEnd** | Inserts text at the end of the text | **text** / **lines** / **fromFile** - See below |
-| **insertAtStartOfList** | Inserts text at the start of the text, treating the text as a<br>comma-separated list where each line, except the last,<br>should terminate with a comma. Commas will<br>automatically be inserted or removed where necessary | **text** / **lines** / **fromFile** - See below |
-| **insertAtEndOfList** | Inserts text at the end of the text, treating the text as a<br>comma-separated list where each line, except the last,<br>should terminate with a comma. Commas will<br>automatically be inserted or removed where necessary | **text** / **lines** / **fromFile** - See below |
+| **insertAtStartOfList** | Inserts text at the start of the text, treating the text as a comma-separated list where each line, except the last, should terminate with a comma. Commas will automatically be inserted or removed where necessary | **text** / **lines** / **fromFile** - See below |
+| **insertAtEndOfList** | Inserts text at the end of the text, treating the text as a comma-separated list where each line, except the last, should terminate with a comma. Commas will automatically be inserted or removed where necessary | **text** / **lines** / **fromFile** - See below |
 | **replace** | Inserts text replacing the first line where a pattern was found | **pattern** - The pattern to look for<br>**text** / **lines** / **fromFile** - See below |
 | **cases** | Performs a Go Template-like transformation | **props** - The properties to use for<br>substitutions. Optional, if not present<br>the properties passed to the<br>Generator will be used instead |
 ||||
-| **blocks** | Takes the block of text between the lines marked by the<br>start and end patterns and then transforms that text<br>using any of the above transformers | **start** - The start pattern<br>**end** - The end pattern<br>**...** - A nested transformer |
+| **blocks** | Takes the block of text between the lines marked by the start and end patterns and then transforms that text using any of the above transformers | **start** - The start pattern<br>**end** - The end pattern<br>**...** - A nested transformer |
 
 ### Text Input
 
