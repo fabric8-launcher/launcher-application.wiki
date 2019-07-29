@@ -88,3 +88,7 @@ So what actions are available?
 | **mergePoms** | Merges two Maven POM files | **from** - Source POM (in Generator, default `merge/pom.xml`)<br>**to** - Target POM (in project, default `pom.xml`) |
 | **mergePackageJson** | Merges two Nodejs Package files | **from** - Source JSON (in Generator, default `merge/package.json`)<br>**to** - Target JSON (in project, default `package.xml`) |
 | **route** | Creates a Route for the Service | **name** - The name for the Route (default `routeName` from the properties) |
+
+### Further Reading
+
+* [Create a Custom Generator](Creator%3A-Create-a-Custom-Generator) - What if all these predefined actions aren't enough for you? What if what you need is a totally custom Generator?
