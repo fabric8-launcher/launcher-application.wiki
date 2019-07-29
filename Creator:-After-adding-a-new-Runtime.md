@@ -41,23 +41,27 @@ runtime.version.example:
 3. **Update Capabilities** - This section is a bit tricky because Capabilities depend on a bunch of parts, having just a Runtime Generator is not enough. Each Capability normally delegates the creation of code to highly specialized Generators. For example, a REST Capability<sup>[1](#restcap)</sup> would delegate the creation of the code for Node.js to a Generator named `rest-nodejs`<sup>[2](#restnode)</sup>. It would be _that_ Generator which would then call the Node.js _Runtime Generator_. And so it would go for all Capabilities. So you first need to make sure you create those specialized Generators before you can continue.
 <br><br>Done already? ... Wow, that's quick.
 <br><br>So now there's two things left to do:
- - Update the `props.runtime.values` in the `info.json` files of all the Capabilities where you added support for your new runtime. An example where we add support for our `example` Runtime would be:
-```json
-      "props": [
-        {
-          "id": "name",
-          "name": "Runtime Name",
-          "description": "The name of the runtime to use",
-          "required": true,
-          "shared": true,
-          "type": "enum",
-          "values": [
-            "dotnet",
-            "nodejs",
-            "springboot",
-            "example"
-          ]
-        },
+ - Update the `props.runtime.values` in the `info.yaml` files of all the Capabilities where you added support for your new runtime. An example where we add support for our `example` Runtime would be:
+```yaml
+props:
+- id: runtime
+  name: Runtime
+  description: The runtime to use
+  required: true
+  shared: true
+  type: object
+  props:
+  - id: name
+    name: Runtime Name
+    description: The name of the runtime to use
+    required: true
+    shared: true
+    type: enum
+    values:
+    - dotnet
+    - nodejs
+    - springboot
+    - example
 ```
  - Update the code in the Capabilities that deal with runtimes. Look for `runtimeByType()`. Although if you followed the naming used by other Generators you might not have to do anything because the Capabilities try to be clever:
 ```kotlin
