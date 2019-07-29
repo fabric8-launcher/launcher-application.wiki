@@ -88,7 +88,7 @@ So what actions are available?
 | **apply** | Apply another Generator | **generator** - The name of the Generator to apply |
 | **copy** | Copy files | **from** - Source directory (in Generator, default `files`)<br>**to** - Target directory (in project) |
 | **move** | Move a file | **from** - Source file (in project)<br>**to** - Target file (in project) |
-| **transform** | Transforms files | **files** - File pattern (in project)<br>**...** - See below |
+| **transform** | Transforms files | **files** - File pattern (in project)<br>**...** - See [The transform Action](Creator%3A-The-%60transform%60-Action) for more information |
 | **mergePoms** | Merges two Maven POM files | **from** - Source POM (in Generator, default `merge/pom.xml`)<br>**to** - Target POM (in project, default `pom.xml`) |
 | **mergePackageJson** | Merges two Nodejs Package files | **from** - Source JSON (in Generator, default `merge/package.json`)<br>**to** - Target JSON (in project, default `package.xml`) |
 | **route** | Creates a Route for the Service | **name** - The name for the Route (default `routeName` from the properties) |
@@ -96,3 +96,4 @@ So what actions are available?
 ### Further Reading
 
 * [Create a Custom Generator](Creator%3A-Create-a-Custom-Generator) - What if all these predefined actions aren't enough for you? What if what you need is a totally custom Generator?
+* [The transform Action](Creator%3A-The-%60transform%60-Action) - To learn all there is to know about the `transform` action
