@@ -1,10 +1,10 @@
 ## How does it work?
 
-The implementation of this paradigm uses _Capabilities_ and _Generators_, more fully explained below.
+The implementation of the Launcher Creator is based on a paradigm that uses _Capabilities_ and _Generators_ to do its work, all of which will be explained below.
 
 _Capabilities_ are classes that bundle one or more _Generators_ to add a set of features to a generated project that together implement a useful and fleshed-out use-case.
 
-Generators on the other hand are classes and accompanying resources that make changes to a user's project. Each Generator generally only makes a very specific and limited set of changes, using the UNIX philosophy of "Do one thing and do it well".
+Generators on the other hand are packages of files and resources that are used to add features and make changes to a user's project. Each Generator generally only makes a very specific and limited set of changes, using the UNIX philosophy of "Do one thing and do it well".
 
 
 | Capabilities | Generators |
