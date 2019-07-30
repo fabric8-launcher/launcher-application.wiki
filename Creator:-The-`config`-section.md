@@ -19,24 +19,27 @@ Any non-custom Generator performs, or tries to perform, the following list of ac
 > ⚠️ Any properties mentioned from now on are assumed to be children of the `config` section. Also if the property mentioned does not exist the action does not take place unless stated otherwise.
 
 1. First applies the Generator mentioned in the `base` property
-2. Checks if this Generator was already applied before, if so it skips to item **17**
+2. Checks if this Generator was already applied before, if so it skips to item **20**
 3. Adds the Resources for the application image mentioned in the `image` property
 4. Applies the `runtime-base-support` Generator if this is a Runtime Generator
 5. Copies the entire contents of the `files` folder to the target project
-6. Applies the `maven-setup` Generator if a `pom.xml` file was found in the root of `files` folder
-7. Merges the file `merge/pom.xml` with the `pom.xml` file in the root of the target project
-8. Merges any `merge/pom.VERSION.xml` files with the `pom.xml` file in the root of the target project, where VERSION would be the same as the `runtime.version` value passed to the Generator in the properties
-9. Merges the file `merge/package.json` with the `package.json` file in the root of the target project
-10. Sets the default Readiness Probe for the K8s/OpenShift service (by default a GET `/health`). This can be overridden by using the `readinessProbe` property. This can either be a string containing a different URL to check, or an object containing the Resource Definitions to insert directly. See [Define Readiness Probes](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-probes/#define-readiness-probes).
-11. The same as the previous point, but for the Liveness Probe. See [Define Liveness Probes](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-probes/#define-a-liveness-command).
-12. Sets the service's CPU limit using the value from `cpuLimit`
-13. Sets the service's memory limit using the value from `memoryLimit`
-14. Reads any Yaml files from the `resources` folder and adds their contents to the project resources (it actually first runs a `cases` transformation on their contents)
-15. Takes any actions defined in the `moreActions` section and executes them
-16. Checks the property `transformFiles` for a list of file patterns. Any files in the target project that match any of those patterns will be transformed using the `cases` transformer.
-17. Adds the values defined in `props.env` to the service's build and runtime environments (resp. in the _BuildConfig_ and _DeploymentConfig_)
-18. Takes any actions defined in the `actionsAlways` section and executes them
-19. Adds the values defined in `extra` to the properties returned by the Generator to its caller
+6. Copies the entire contents of the `files-VERSION` folder to the target project, where VERSION would be the same as the `runtime.version` value passed to the Generator in the properties
+7. Applies the `maven-setup` Generator if a `pom.xml` file was found in the root of `files` folder
+8. Merges the file `merge/pom.xml` with the `pom.xml` file in the root of the target project
+9. Merges any `merge-VERSION/pom.xml` files with the `pom.xml` file in the root of the target project, where VERSION would be the same as the `runtime.version` value passed to the Generator in the properties
+10. Merges the file `merge/package.json` with the `package.json` file in the root of the target project
+11. Merges the file `merge-VERSION/package.json` with the `package.json` file in the root of the target project, where VERSION would be the same as the `runtime.version` value passed to the Generator in the properties
+12. Sets the default Readiness Probe for the K8s/OpenShift service (by default a GET `/health`). This can be overridden by using the `readinessProbe` property. This can either be a string containing a different URL to check, or an object containing the Resource Definitions to insert directly. See [Define Readiness Probes](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-probes/#define-readiness-probes).
+13. The same as the previous point, but for the Liveness Probe. See [Define Liveness Probes](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-probes/#define-a-liveness-command).
+14. Sets the service's CPU limit using the value from `cpuLimit`
+15. Sets the service's memory limit using the value from `memoryLimit`
+16. Reads any Yaml files from the `resources` folder and adds their contents to the project resources (it actually first runs a `cases` transformation on their contents)
+17. Reads any Yaml files from the `resources-VERSION` folder, where VERSION would be the same as the `runtime.version` value passed to the Generator in the properties, and adds their contents to the project resources (it actually first runs a `cases` transformation on their contents)
+18. Takes any actions defined in the `moreActions` section and executes them
+19. Checks the property `transformFiles` for a list of file patterns. Any files in the target project that match any of those patterns will be transformed using the `cases` transformer.
+20. Adds the values defined in `props.env` to the service's build and runtime environments (resp. in the _BuildConfig_ and _DeploymentConfig_)
+21. Takes any actions defined in the `actionsAlways` section and executes them
+22. Adds the values defined in `extra` to the properties returned by the Generator to its caller
 
 As you can see Generators can do a _whole bunch_ of things by default!
 
