@@ -17,6 +17,8 @@ generator-example/
                example/
                   GreetingEndpoint.java
                   Greeting.java
+   merge/
+      pom.xml
 ```
 <details><summary>Show code</summary>
 <p>
@@ -67,9 +69,69 @@ public class Greeting {
 }
 ```
 
+**pom.xml**
+```xml
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <properties>
+        <version.resteasy>3.0.24.Final</version.resteasy>
+        <version.restassured>3.0.7</version.restassured>
+        <version.assertj>3.8.0</version.assertj>
+        <version.awaitility>3.1.0</version.awaitility>
+    </properties>
+    <packaging>war</packaging>
+    <dependencies>
+        <dependency>
+            <groupId>io.thorntail</groupId>
+            <artifactId>jaxrs-jsonp</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.jboss.resteasy</groupId>
+            <artifactId>resteasy-client</artifactId>
+            <version>${version.resteasy}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>io.rest-assured</groupId>
+            <artifactId>rest-assured</artifactId>
+            <version>${version.restassured}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>org.awaitility</groupId>
+            <artifactId>awaitility</artifactId>
+            <version>${version.awaitility}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>org.assertj</groupId>
+            <artifactId>assertj-core</artifactId>
+            <version>${version.assertj}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>org.jboss.resteasy</groupId>
+            <artifactId>resteasy-jackson2-provider</artifactId>
+            <version>${version.resteasy}</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+</project>
+```
+
 </p>
 </details>
 If you think that this doesn't seem to be enough to actually build an application you would be right. We will get to that next.
+
+Another thing you might have noticed is that `pom.xml` file in the `merge` directory instead of the among the `files`. And if you looked at the actual XML provided as an example you might even have noticed the POM file doesn't seem complete! What's up with that? Good question!
+
+So the thing is that, as you'll learn later on, a POM file will already be provided for us. The only thing that we want is to be able to _add new things to it_, things like dependencies and properties that are needed by the code this Generator is adding.
+
+So that's why the POM file is not in the `files` directory, but in `merge`: we don't want it copied, possibly overwriting any existing POM files, we want it _merged_ with the provided POPM file.
 
 4. **Create metadata** - Our Generator also needs an `info.yaml` in the root of our folder that contains some important metadata. For our simple example the following would be enough:
 ```yaml
@@ -77,7 +139,7 @@ type: generator
 config:
   base: "runtime-vertx
 ```
-The interesting part here is the `"base": "runtime-vertx"`<sup>[1](#configsection)</sup> which tells the Creator that before applying this Generator it should actually first apply the Runtime Generator named `runtime-vertx`. If you were wondering before why there seemed so little code in our example, it's because we can delegate certain tasks to other Generators. In this case `runtime-vertx` is a Generator that sets up a project to use the Vert.x framework. We'll talk more about Runtime Generators later on.
+The interesting part here is the `"base": "runtime-vertx"`<sup>[1](#configsection)</sup> which tells the Creator that before applying this Generator it should actually first apply the Runtime Generator named `runtime-vertx`. If you were wondering before why there seemed so little code in our example, it's because we can delegate certain tasks to other Generators. In this case `runtime-vertx` is a Generator that sets up a project to use the Vert.x framework. It will provide us with all the basic necessary to build and run our code. We'll talk more about Runtime Generators later on.
 
 5. **Register the Generator** - Finally we need to register our Generator in the [GeneratorInfo list](/fabric8-launcher/launcher-application/blob/master/creator/src/main/kotlin/io/fabric8/launcher/creator/catalog/generators/list.kt). Just add a item to the end of the list with the _exact same name_ we gave our Generator in the first step. It would look something like this:
 ```kotlin
