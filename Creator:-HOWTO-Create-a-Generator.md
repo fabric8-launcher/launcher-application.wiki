@@ -2,6 +2,7 @@ Generators create the code for Cloud projects. In their simplest form they just 
 
 So let's go through the steps of what it takes to create a Generator:
 
+0. **Setup** - Make sure your are set up by following the [Quick Setup for Devs](Creator%3A-Quick-Setup-for-Devs) guide
 1. **Choose a name** - First we need to choose a name for our new Generator. Let's go with `generator-example`.
 2. **Create a folder** - All the Generator's files need to live in a folder with the name of the Generator
 ```
@@ -162,7 +163,29 @@ enum class GeneratorInfo(val klazz: GeneratorConstructor) {
 
 That's it! That's all there is to creating a simple Generator.
 
-Let's continue to [HOWTO Create a Runtime Generator](Creator%3A-HOWTO-Create-a-Runtime-Generator)
+### Test your Generator
+
+Now Generators aren't really meant to be used directly, they are the building blocks for Capabilities after all, but if you'd always have to set up a Capability just to test your work that would be a nuisance.
+
+So to try out the effect of a single Generator you can run the following command:
+
+```bash
+$ creator apply --project testproject --name ittest --runtime vertx component --generator=example-generator
+```
+
+If everything works as it's supposed to, which it never does of course the first time, but when it does the output should look somewhat like this:
+
+```
+$ creator apply --project testproject --name ittest --runtime vertx component --generator=example-generator
+Applied capability to 'testproject'
+Go into that folder and type './gap deploy' while logged into OpenShift to create the application
+in the currently active project. Afterwards type './gap push' at any time to push the current
+application code to the project.
+```
+
+Congratulations! You just wrote your first Generator and created a project with it!
+
+When you're done celebrating, let's continue to [HOWTO Create a Runtime Generator](Creator%3A-HOWTO-Create-a-Runtime-Generator)
 
 ### Further Reading
 
