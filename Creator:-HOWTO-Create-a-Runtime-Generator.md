@@ -173,7 +173,7 @@ in the currently active project. Afterwards type './gap push' at any time to pus
 application code to the project.
 ```
 
-Congratulations! You just wrote your first Generator and created a project with it!
+Congratulations! You just wrote your first Runtime Generator and created a project with it!
 
 In our example we created a Runtime Generator for an already existing _Language Generator_, if that's all you need you are done! But what if you wanted to add support for a new language? Well to find out let's continue to [HOWTO Create a Language Generator](Creator%3A-HOWTO-Create-a-Language-Generator).
 
