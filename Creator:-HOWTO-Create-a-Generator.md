@@ -167,4 +167,4 @@ Let's continue to [HOWTO Create a Runtime Generator](Creator%3A-HOWTO-Create-a-R
 ### Further Reading
 
 * <a name="configsection">[1]</a>: [The Config Section](Creator%3A-The-%60config%60-section) - If you want to know all about the metadata mentioned in point **4**
-* [Create a Custom Generator](Creator%#A-Create-a-Custom-Generator) - What if you need total control over your Generator? Read on.
+* [Create a Custom Generator](Creator%3A-Create-a-Custom-Generator) - What if you need total control over your Generator? Read on.
