@@ -144,3 +144,27 @@ For Language Generators the most important information is the _builder image_ sp
 6. **Register the Generator** - Finally we need to register our Generator in the [GeneratorInfo list](/fabric8-launcher/launcher-application/blob/master/creator/src/main/kotlin/io/fabric8/launcher/creator/catalog/generators/list.kt) just as explained in the basic [HOWTO Create a Generator](Creator%3A-HOWTO-Create-a-Generator).
 
 And that's it! As you can see Language Generators are basically still Generators, but they do need a bit more work and knowledge to make work. Good thing we made them reusable!
+
+### Test your Generator
+
+Now Generators aren't really meant to be used directly, they are the building blocks for Capabilities after all, but if you'd always have to set up a Capability just to test your work that would be a nuisance.
+
+So to try out the effect of a single Generator you can run the following command:
+
+```bash
+$ creator apply --project testproject --name test component --generator=example-language
+```
+
+If everything works as it's supposed to, which it never does of course the first time, but when it does the output should look somewhat like this:
+
+```
+$ creator apply --project testproject --name test component --generator=example-language
+Applied capability to 'testproject'
+Go into that folder and type './gap deploy' while logged into OpenShift to create the application
+in the currently active project. Afterwards type './gap push' at any time to push the current
+application code to the project.
+```
+
+> ⚠️ The output is a bit optimistic in this case because Language generators are so very low on the Generator Food Chain that trying to run the `gap` command as it suggests will likely only result in errors. That's okay, you can still take a look at the project that was generated to see if the Generator was working okay
+
+Congratulations! You just wrote your first Language Generator and created a project with it!
