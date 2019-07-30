@@ -153,6 +153,28 @@ There are several interestings things going on here. First we see that this Gene
 
 And that's it! As you can see there isn't much to it<sup>[2](#afterruntime)</sup>, creating a Runtime Generator really is just like creating any other Generator. The difference is more in the kind of files that people can expect are available. The important assumption with a Runtime Generator is that it should be reusable by other Generators.
 
+### Test your Generator
+
+Now Generators aren't really meant to be used directly, they are the building blocks for Capabilities after all, but if you'd always have to set up a Capability just to test your work that would be a nuisance.
+
+So to try out the effect of a single Generator you can run the following command:
+
+```bash
+$ creator apply --project testproject --name test component --generator=example-runtime
+```
+
+If everything works as it's supposed to, the output should look somewhat like this:
+
+```
+$ creator apply --project testproject --name test component --generator=example-runtime
+Applied capability to 'testproject'
+Go into that folder and type './gap deploy' while logged into OpenShift to create the application
+in the currently active project. Afterwards type './gap push' at any time to push the current
+application code to the project.
+```
+
+Congratulations! You just wrote your first Generator and created a project with it!
+
 In our example we created a Runtime Generator for an already existing _Language Generator_, if that's all you need you are done! But what if you wanted to add support for a new language? Well to find out let's continue to [HOWTO Create a Language Generator](Creator%3A-HOWTO-Create-a-Language-Generator).
 
 ### Further Reading
