@@ -131,7 +131,7 @@ Another thing you might have noticed is that `pom.xml` file in the `merge` direc
 
 So the thing is that, as you'll learn later on, a POM file will already be provided for us. The only thing that we want is to be able to _add new things to it_, things like dependencies and properties that are needed by the code this Generator is adding.
 
-So that's why the POM file is not in the `files` directory, but in `merge`: we don't want it copied, possibly overwriting any existing POM files, we want it _merged_ with the provided POPM file.
+So that's why the POM file is not in the `files` directory, but in `merge`: we don't want it copied, possibly overwriting any existing POM files, we want it _merged_ with the provided POM file.
 
 4. **Create metadata** - Our Generator also needs an `info.yaml` in the root of our folder that contains some important metadata. For our simple example the following would be enough:
 ```yaml
