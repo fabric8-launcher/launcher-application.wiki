@@ -22,15 +22,20 @@ val targetDir: Path
 fun generator(generatorConstructor): Generator
 fun name(vararg parts: Any?): String
 fun copy(from: Path, to: Path?)
+fun copyVersioned(runtime: Runtime?, to: Path?)
 fun filesCopied(from: Path, to: Path?): Boolean
+fun filesCopiedVersioned(runtime: Runtime?, to: Path?): Boolean
 fun move(original: Path, to: Path)
 fun transform(pattern: String, transformer: Transformer, dir: Path)
 fun transform(patterns: List<String>, transformer: Transformer, dir: Path)
 fun appendFile(targetFile: Path, sourceFile: Path)
 fun updatePom(appName: String, groupId: String, artifactId: String, version: String, pomFile: Path)
 fun mergePoms(sourcePom: Path, targetPom: Path)
-fun mergeVersionPoms(runtime: Runtime, targetPom: Path)
+fun mergeVersionedPoms(runtime: Runtime?, targetPom: Path)
 fun mergePackageJson(source: Path, target: Path)
+fun mergeVersionedPackageJson(runtime: Runtime?, target: Path)
+fun addResources(resources: Resources, transformer: Transformer, from: Path)
+fun addVersionedResources(resources: Resources, transformer: Transformer, runtime: Runtime?)
 ```
 
  - **sourceDir** - The path the the Generator/Capability's resource folder
@@ -44,7 +49,7 @@ fun mergePackageJson(source: Path, target: Path)
  - **appendFile** - Appends the contents of the `sourceFile` to the end of the `targetFile`. The `sourceFile` is expected to be relative to the Generator's own resource folder (ie. `sourceDir`) while the `targetFile` is expected to be relative to the project's target folder (ie. `targetDir`).
  - **updatePom** - Updates the Application Name, GroupId, ArtifactId and Version of a Maven POM file. The `pomFile` is a reference to the POM file that should be updated. This path will be relative to the generated project's target folder (ie. `targetDir`). By default it will refer to the `pom.xml` file in the root of the target folder.
  - **mergePoms** - Merges the contents of the `sourcePom` into the `targetPom`. The `sourcePom` path will be relative to the Generator/Capability's own folder (ie. `sourceDir`) and by default will refer to `merge/pom.xml`. If you make sure to put your POM file in that location you don't need to specify anything else. The `targetPom` is a reference to the POM file that should be updated. This path will be relative to the generated project's target folder (ie. `targetDir`). By default it will refer to the `pom.xml` file in the root of the target folder.
- - **mergeVersionPoms** - A special version of the `mergePoms()` function that takes a `runtime` as its source argument, not a file path. Instead the function will use the runtime's version to look for a file named `merge/pom.VERSION.xml` (where VERSION is replaced with the runtime's version).
+ - **mergeVersionedPoms** - A special version of the `mergePoms()` function that takes a `runtime` as its source argument, not a file path. Instead the function will use the runtime's version to look for a file named `merge-VERSION/pom.xml` (where VERSION is replaced with the runtime's version).
  - **mergePackageJson** - Merges the contents of the `sourceJson` into the `targetJson`. The `sourceJson` path will be relative to the Generator/Capability's own folder (ie. `sourceDir`) and by default will refer to `merge/package.json`. If you make sure to put your POM file in that location you don't need to specify anything else. The `targetJson` is a reference to the POM file that should be updated. This path will be relative to the generated project's target folder (ie. `targetDir`). By default it will refer to the `pom.xml` file in the root of the target folder.
 
 NB: Even though Capabilities have access to the same methods as Generators they really should never copy or change files by themselves, nor should they directly change the list of k8s/OpenShift resources. They should always delegate that to a Generator.
