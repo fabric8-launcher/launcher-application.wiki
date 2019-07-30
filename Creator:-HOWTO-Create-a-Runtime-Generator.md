@@ -4,6 +4,7 @@ So Runtime Generators are just like normal Generators, which you can read up on 
 
 So let's go through the steps of what it takes to create a Runtime Generator:
 
+0. **Setup** - Make sure your are set up by following the [Quick Setup for Devs](Creator%3A-Quick-Setup-for-Devs) guide
 1. **Choose a name** - First we need to choose a name for our new Runtime Generator. Runtime Generators generally start with the text `runtime-`, so let's go with `runtime-example`.
 2. **Create a folder** - All the Runtime Generator's files need to live in a folder with the name of the Generator
 ```
