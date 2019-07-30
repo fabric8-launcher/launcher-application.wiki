@@ -170,13 +170,13 @@ Now Generators aren't really meant to be used directly, they are the building bl
 So to try out the effect of a single Generator you can run the following command:
 
 ```bash
-$ creator apply --project testproject --name ittest --runtime vertx component --generator=example-generator
+$ creator apply --project testproject --name ittest component --generator=example-generator
 ```
 
 If everything works as it's supposed to, which it never does of course the first time, but when it does the output should look somewhat like this:
 
 ```
-$ creator apply --project testproject --name ittest --runtime vertx component --generator=example-generator
+$ creator apply --project testproject --name ittest component --generator=example-generator
 Applied capability to 'testproject'
 Go into that folder and type './gap deploy' while logged into OpenShift to create the application
 in the currently active project. Afterwards type './gap push' at any time to push the current
