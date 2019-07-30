@@ -6,6 +6,7 @@ A _Language Generator_ is the thing that takes care of taking the code in your p
 
 So let's go through the steps of what it takes to create a Language Generator (this is starting to look very familiar, right?):
 
+0. **Setup** - Make sure your are set up by following the [Quick Setup for Devs](Creator%3A-Quick-Setup-for-Devs) guide
 1. **Choose a name** - First we need to choose a name for our new Language Generator. Language Generators generally start with the text `language-`, so let's go with the very original `language-example`.
 2. **Create a folder** - And like before all the Language Generator's files need to live in a folder with the name of the Generator
 ```
