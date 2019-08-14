@@ -19,8 +19,8 @@ description: Some longer description for the Generator
 ```
  - _Generators_ also need a class that must be created in the `io.fabric8.launcher.creator.catalog` package
  - The class must have the same name as the folder but now Camel Cased (and without hyphens, eg. "SuperDuper")
- - The class must implement [Generator](/fabric8-launcher/launcher-application/blob/master/creator/src/main/kotlin/io/fabric8/launcher/creator/core/catalog/Generator.kt#L8).
- - It's recommended the class extends [BaseGenerator](/fabric8-launcher/launcher-application/blob/master/creator/src/main/kotlin/io/fabric8/launcher/creator/core/catalog/Generator.kt#L47).
+ - The class must implement [Generator](/fabric8-launcher/launcher-application/blob/master/creator/src/main/kotlin/io/fabric8/launcher/creator/core/catalog/Generator.kt#L25).
+ - It's recommended the class extends [BaseGenerator](/fabric8-launcher/launcher-application/blob/master/creator/src/main/kotlin/io/fabric8/launcher/creator/core/catalog/Generator.kt#L37).
  - Finally we need to register our Generator in the [GeneratorInfo list](/fabric8-launcher/launcher-application/blob/master/creator/src/main/kotlin/io/fabric8/launcher/creator/catalog/list.kt). Just add a item to the end of the list with the _exact same name_ we gave our Generator resource folder (eg. `super-duper`) and pass the constructor of our class to it. It would look something like this:
 ```kotlin
 enum class GeneratorInfo(val klazz: GeneratorConstructor) {
