@@ -6,7 +6,7 @@ So let's go through the steps of what it takes to create a Generator:
 1. **Choose a name** - First we need to choose a name for our new Generator. Let's go with `generator-example`.
 2. **Create a folder** - All the Generator's files need to live in a folder with the name of the Generator
 ```
-$ mkdir creator/src/main/resources/META-INF/catalog/generators/generator-example
+$ mkdir creator/src/main/resources/META-INF/catalog/generator-example
 ```
 3. **Files** - Put any files that you want copied in a subfolder called `files`. Imagine the following folder structure for a very simple Java application:
 ```
@@ -142,7 +142,7 @@ config:
 ```
 The interesting part here is the `"base": "runtime-vertx"`<sup>[1](#configsection)</sup> which tells the Creator that before applying this Generator it should actually first apply the Runtime Generator named `runtime-vertx`. If you were wondering before why there seemed so little code in our example, it's because we can delegate certain tasks to other Generators. In this case `runtime-vertx` is a Generator that sets up a project to use the Vert.x framework. It will provide us with all the basic necessary to build and run our code. We'll talk more about Runtime Generators later on.
 
-5. **Register the Generator** - Finally we need to register our Generator in the [GeneratorInfo list](/fabric8-launcher/launcher-application/blob/master/creator/src/main/kotlin/io/fabric8/launcher/creator/catalog/generators/list.kt). Just add a item to the end of the list with the _exact same name_ we gave our Generator in the first step. It would look something like this:
+5. **Register the Generator** - Finally we need to register our Generator in the [GeneratorInfo list](/fabric8-launcher/launcher-application/blob/master/creator/src/main/kotlin/io/fabric8/launcher/creator/catalog/list.kt). Just add a item to the end of the list with the _exact same name_ we gave our Generator in the first step. It would look something like this:
 ```kotlin
 enum class GeneratorInfo(val klazz: GeneratorConstructor) {
     `database-crud-dotnet`,
