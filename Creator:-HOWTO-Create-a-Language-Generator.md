@@ -10,7 +10,7 @@ So let's go through the steps of what it takes to create a Language Generator (t
 1. **Choose a name** - First we need to choose a name for our new Language Generator. Language Generators generally start with the text `language-`, so let's go with the very original `language-example`.
 2. **Create a folder** - And like before all the Language Generator's files need to live in a folder with the name of the Generator
 ```
-$ mkdir creator/src/main/resources/META-INF/catalog/generators/language-example
+$ mkdir creator/src/main/resources/META-INF/catalog/language-example
 ```
 3. **Files** - Language Generators don't generally need many files, but they follow the same pattern as all Generators:
 ```
@@ -141,7 +141,7 @@ For Language Generators the most important information is the _builder image_ sp
     language: java
     isBuilder: true
 ```
-6. **Register the Generator** - Finally we need to register our Generator in the [GeneratorInfo list](/fabric8-launcher/launcher-application/blob/master/creator/src/main/kotlin/io/fabric8/launcher/creator/catalog/generators/list.kt) just as explained in the basic [HOWTO Create a Generator](Creator%3A-HOWTO-Create-a-Generator).
+6. **Register the Generator** - Finally we need to register our Generator in the [GeneratorInfo list](/fabric8-launcher/launcher-application/blob/master/creator/src/main/kotlin/io/fabric8/launcher/creator/catalog/list.kt) just as explained in the basic [HOWTO Create a Generator](Creator%3A-HOWTO-Create-a-Generator).
 
 And that's it! As you can see Language Generators are basically still Generators, but they do need a bit more work and knowledge to make work. Good thing we made them reusable!
 
