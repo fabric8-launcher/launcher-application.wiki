@@ -76,5 +76,5 @@ After this you _really_ should be done. Phew!
 
 ### Further Reading
 
-* <a name="restcap">[1]</a>: [REST Capability](/fabric8-launcher/launcher-application/blob/master/creator/src/main/kotlin/io/fabric8/launcher/creator/catalog/capabilities/Rest.kt#L31) - You can see the current implementation of the Rest Capability and how it delegates its work to specialized Generators
-* <a name="restnode">[2]</a>: [Node.js REST Generator](/fabric8-launcher/launcher-application/tree/master/creator/src/main/resources/META-INF/catalog/generators/rest-nodejs#L4) The specialized Generator for REST using Node.js. See how it is based on the Node.js Runtime Generator.
+* <a name="restcap">[1]</a>: [REST Capability](/fabric8-launcher/launcher-application/blob/master/creator/src/main/kotlin/io/fabric8/launcher/creator/catalog/CapabilityRest.kt#L13) - You can see the current implementation of the Rest Capability and how it delegates its work to specialized Generators
+* <a name="restnode">[2]</a>: [Node.js REST Generator](/fabric8-launcher/launcher-application/tree/master/creator/src/main/resources/META-INF/catalog/rest-nodejs#L4) The specialized Generator for REST using Node.js. See how it is based on the Node.js Runtime Generator.
