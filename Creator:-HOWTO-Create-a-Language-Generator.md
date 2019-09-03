@@ -141,6 +141,9 @@ For Language Generators the most important information is the _builder image_ sp
     language: java
     isBuilder: true
 ```
+
+Now you'll need to run `./creator/creator generate` from the root of the Launcher project. This will generate a Yaml file which needs to be added to the project as well.
+
 6. **Register the Generator** - Finally we need to register our Generator in the [GeneratorInfo list](/fabric8-launcher/launcher-application/blob/master/creator/src/main/kotlin/io/fabric8/launcher/creator/catalog/list.kt) just as explained in the basic [HOWTO Create a Generator](Creator%3A-HOWTO-Create-a-Generator).
 
 And that's it! As you can see Language Generators are basically still Generators, but they do need a bit more work and knowledge to make work. Good thing we made them reusable!
