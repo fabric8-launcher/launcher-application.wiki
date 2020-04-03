@@ -33,10 +33,10 @@ Any non-custom Generator performs, or tries to perform, the following list of ac
 13. The same as the previous point, but for the Liveness Probe. See [Define Liveness Probes](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-probes/#define-a-liveness-command).
 14. Sets the service's CPU limit using the value from `cpuLimit`
 15. Sets the service's memory limit using the value from `memoryLimit`
-16. Reads any Yaml files from the `resources` folder and adds their contents to the project resources (it actually first runs a `cases` transformation on their contents)
-17. Reads any Yaml files from the `resources-VERSION` folder, where VERSION would be the same as the `runtime.version` value passed to the Generator in the properties, and adds their contents to the project resources (it actually first runs a `cases` transformation on their contents)
+16. Reads any Yaml files from the `resources` folder and adds their contents to the project resources (it actually first runs a `cases` [transformation](https://github.com/fabric8-launcher/launcher-application/wiki/Creator:-The-%60transform%60-Action) on their contents)
+17. Reads any Yaml files from the `resources-VERSION` folder, where VERSION would be the same as the `runtime.version` value passed to the Generator in the properties, and adds their contents to the project resources (it actually first runs a `cases` [transformation](https://github.com/fabric8-launcher/launcher-application/wiki/Creator:-The-%60transform%60-Action) on their contents)
 18. Takes any actions defined in the `moreActions` section and executes them
-19. Checks the property `transformFiles` for a list of file patterns. Any files in the target project that match any of those patterns will be transformed using the `cases` transformer.
+19. Checks the property `transformFiles` for a list of file patterns. Any files in the target project that match any of those patterns will be transformed using the `cases` [transformer](https://github.com/fabric8-launcher/launcher-application/wiki/Creator:-The-%60transform%60-Action).
 20. Adds the values defined in `props.env` to the service's build and runtime environments (resp. in the _BuildConfig_ and _DeploymentConfig_)
 21. Takes any actions defined in the `actionsAlways` section and executes them
 22. Adds the values defined in `extra` to the properties returned by the Generator to its caller
